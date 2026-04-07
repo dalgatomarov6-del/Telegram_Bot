@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoostVPN - Пополнение</title>
+    <!-- Подключаем скрипт Телеграма, чтобы работала кнопка закрытия и данные юзера -->
+    <script src="https://telegram.org"></script>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 90vh;
+        }
+        .balance-card {
+            background: #1c1c1e;
+            border-radius: 20px;
+            padding: 25px;
+            width: 80%;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border: 1px solid #2c2c2e;
+        }
+        .title { color: #8e8e93; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .value { font-size: 38px; font-weight: 800; margin: 10px 0; color: #34c759; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+        .pay-button {
+            background: #248bcf;
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pay-button:active { transform: scale(0.95); }
+        .pay-button span { font-size: 12px; opacity: 0.8; margin-top: 5px; }
+        
+        .footer-text { margin-top: 30px; color: #48484a; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="balance-card">
+            <div class="title">Ваш кошелёк RoostVPN</div>
+            <!-- Сюда бот может передавать реальный баланс -->
+            <div class="value" id="user-balance">0.00 ₽</div>
+        </div>
+
+        <div class="grid">
+            <button class="pay-button" onclick="sendPayment(100)">
+                100 ₽
+                <span>Пополнить</span>
+            </button>
+            <button class="pay-button" onclick="sendPayment(250)">
+                250 ₽
+                <span>Пополнить</span>
+            </button>
+            <button class="pay-button" onclick="sendPayment(500)">
+                500 ₽
+                <span>Пополнить</span>
+            </button>
+            <button class="pay-button" style="background: #34c759;" onclick="sendPayment(1000)">
+                1000 ₽
+                <span>Выгодно!</span>
+            </button>
+        </div>
+
+        <div class="footer-text">Оплата происходит через систему СБП (Lava.top)</div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрываем Mini App на весь экран
+
+        function sendPayment(amount) {
+            // Отправляем боту информацию о выбранной сумме
+            // Твой Python скрипт поймает это сообщение
+            tg.sendData("recharge_" + amount);
+            tg.close(); // Закрываем приложение после выбора
+        }
+
+        // Пытаемся взять имя юзера, если нужно
+        if (tg.initDataUnsafe.user) {
+            console.log("Юзер зашел: " + tg.initDataUnsafe.user.id);
+        }
+    </script>
+</body>
+</html>
